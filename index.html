@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal Bahasa Indonesia Kelas 6 SD - Semester 1</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.15);
+            margin-top: 1.5rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            margin-bottom: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .reading-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input {
+            margin-right: 0.85rem;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.925rem;
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            color: #334155;
+        }
+
+        .correct-card {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+        }
+
+        .wrong-card {
+            border-color: var(--error) !important;
+            background-color: var(--error-bg) !important;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1.1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        #result-box {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-light);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #bae6fd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem auto 1.5rem auto;
+            border: 4px solid var(--primary);
+        }
+
+        .score-val {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .feedback-text {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 1rem 0.5rem; }
+            header { padding: 1.5rem 1rem; }
+            .info-bar { flex-direction: column; gap: 0.5rem; }
+            .question-card { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Latihan Soal Bahasa Indonesia</h1>
+        <p>Kelas 6 SD - Semester Ganjil (20 Soal Pilihan Ganda Interaktif)</p>
+        <div class="info-bar">
+            <span>📚 Materi: Kurikulum Merdeka / K13</span>
+            <span>⏱️ Jumlah Soal: 20</span>
+            <span>🎯 Skor Maksimal: 100</span>
+        </div>
+    </header>
+
+    <form id="quiz-form">
+
+        <!-- Soal 1 -->
+        <div class="question-card" id="qc-1">
+            <span class="badge">Ide Pokok Paragraf</span>
+            <div class="reading-box">
+                "Indonesia memiliki keragaman budaya yang sangat kaya. Mulai dari tarian daerah, rumah adat, baju tradisional, hingga senjata khas. Keragaman ini merupakan kekayaan bangsa yang wajib kita jaga dan lestarikan bersama."
+            </div>
+            <div class="question-title">1. Ide pokok dari paragraf di atas adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A. Jenis-jenis rumah adat di Indonesia</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B. Keragaman budaya Indonesia yang sangat kaya</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C. Cara melestarikan baju tradisional daerah</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D. Tarian daerah sebagai warisan leluhur</label>
+            </div>
+            <div class="explanation" id="exp-1"><b>Pembahasan:</b> Ide pokok adalah gagasan utama yang dibahas dalam paragraf. Kalimat utama terletak di awal paragraf yang membicarakan tentang kekayaan keragaman budaya Indonesia. (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-card" id="qc-2">
+            <span class="badge">Teks Formulir</span>
+            <div class="question-title">2. Bagian formulir pendaftaran yang memuat nama lengkap, tempat/tanggal lahir, alamat, dan agama dinamakan bagian...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="A"> A. Riwayat pendidikan</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B. Identitas diri / Data diri</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C. Jenis kegiatan yang diikuti</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> D. Tanda tangan dan nama terang</label>
+            </div>
+            <div class="explanation" id="exp-2"><b>Pembahasan:</b> Identitas diri berisi informasi pribadi pendaftar seperti nama, tempat/tanggal lahir, alamat, agama, dan kontak. (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-card" id="qc-3">
+            <span class="badge">Kalimat Utama</span>
+            <div class="reading-box">
+                "(1) Buah alpukat memiliki banyak manfaat bagi kesehatan tubuh. (2) Kandungan lemak sehatnya dapat menjaga kesehatan jantung. (3) Selain itu, alpukat juga kaya akan serat yang baik untuk pencernaan. (4) Vitamin E di dalamnya juga berguna untuk merawat kulit."
+            </div>
+            <div class="question-title">3. Kalimat utama dari paragraf di atas ditunjukkan oleh nomor...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="A"> A. (1)</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B. (2)</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C. (3)</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> D. (4)</label>
+            </div>
+            <div class="explanation" id="exp-3"><b>Pembahasan:</b> Kalimat (1) merupakan kalimat utama (deduktif) karena berisi pernyataan umum tentang manfaat alpukat, sedangkan kalimat (2), (3), dan (4) adalah kalimat penjelas. (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-card" id="qc-4">
+            <span class="badge">Fakta vs Opini</span>
+            <div class="reading-box">
+                (1) Candi Borobudur terletak di Kabupaten Magelang, Jawa Tengah.<br>
+                (2) Pemandangan di sekitar Candi Borobudur sangat memukau.<br>
+                (3) Candi Borobudur dibangun pada abad ke-8 masa kerajaan Syailendra.<br>
+                (4) Menurut saya, Candi Borobudur adalah tempat wisata terbaik di Indonesia.
+            </div>
+            <div class="question-title">4. Kalimat yang berisi FAKTA ditunjukkan oleh nomor...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="A"> A. (1) dan (3)</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> B. (2) dan (4)</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> C. (1) dan (2)</label>
+                <label class="option-label"><input type="radio" name="q4" value="D"> D. (3) dan (4)</label>
+            </div>
+            <div class="explanation" id="exp-4"><b>Pembahasan:</b> Fakta adalah hal yang benar-benar terjadi dan dapat dibuktikan kebenarannya secara objektif (kalimat 1 & 3). Kalimat 2 & 4 berisi penilaian/pendapat subjektif (opini). (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-card" id="qc-5">
+            <span class="badge">Kata Berimbuhan</span>
+            <div class="question-title">5. Penggunaan kata berimbuhan <i>me-N</i> yang tepat untuk melengkapi kalimat "Siswa kelas 6 sedang ... halaman sekolah" adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="A"> A. menyapu</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> B. mensapu</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> C. penyapu</label>
+                <label class="option-label"><input type="radio" name="q5" value="D"> D. disapu</label>
+            </div>
+            <div class="explanation" id="exp-5"><b>Pembahasan:</b> Imbuhan <i>me-</i> + kata dasar <i>sapu</i> (berawalan huruf S) akan melebur menjadi <i>menyapu</i>. (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 6 -->
+        <div class="question-card" id="qc-6">
+            <span class="badge">Teks Eksplanasi</span>
+            <div class="question-title">6. Teks yang menyajikan informasi mengenai proses terjadinya fenomena alam atau sosial secara ilmiah disebut jenis teks...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="A"> A. Deskripsi</label>
+                <label class="option-label"><input type="radio" name="q6" value="B"> B. Narasi</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> C. Eksplanasi</label>
+                <label class="option-label"><input type="radio" name="q6" value="D"> D. Persuasi</label>
+            </div>
+            <div class="explanation" id="exp-6"><b>Pembahasan:</b> Teks eksplanasi adalah teks yang menjelaskan proses "mengapa" dan "bagaimana" suatu peristiwa alam, sosial, atau budaya terjadi. (Jawaban: C)</div>
+        </div>
+
+        <!-- Soal 7 -->
+        <div class="question-card" id="qc-7">
+            <span class="badge">Sinonim & Antonim</span>
+            <div class="question-title">7. Antonim (lawan kata) dari kata <i>"tradisional"</i> adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q7" value="A"> A. Kuno</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> B. Modern</label>
+                <label class="option-label"><input type="radio" name="q7" value="C"> C. Alami</label>
+                <label class="option-label"><input type="radio" name="q7" value="D"> D. Klasik</label>
+            </div>
+            <div class="explanation" id="exp-7"><b>Pembahasan:</b> Tradisional berhubungan dengan adat/kebiasaan masa lalu. Lawan katanya adalah modern (terbaru/masa kini). (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 8 -->
+        <div class="question-card" id="qc-8">
+            <span class="badge">Teks Deskripsi</span>
+            <div class="reading-box">
+                "Pantai Senggigi memiliki pasir putih yang sangat lembut. Air lautnya berwarna biru jernih sehingga terumbu karang di dasarnya terlihat jelas. Hembusan angin pantai yang sejuk membuat siapa saja betah berlama-lama di sana."
+            </div>
+            <div class="question-title">8. Paragraf di atas menggambarkan objek dengan jelas menggunakan pancaindra. Paragraf tersebut termasuk jenis teks...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="A"> A. Deskripsi</label>
+                <label class="option-label"><input type="radio" name="q8" value="B"> B. Persuasi</label>
+                <label class="option-label"><input type="radio" name="q8" value="C"> C. Eksposisi</label>
+                <label class="option-label"><input type="radio" name="q8" value="D"> D. Argumentasi</label>
+            </div>
+            <div class="explanation" id="exp-8"><b>Pembahasan:</b> Teks deskripsi menggambarkan suatu objek/tempat secara rinci sehingga pembaca seolah-olah melihat, mendengar, atau merasakannya sendiri. (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 9 -->
+        <div class="question-card" id="qc-9">
+            <span class="badge">Majas / Gaya Bahasa</span>
+            <div class="question-title">9. "Nyiur melambai-lambai di tepi pantai menyapa para wisatawan yang datang." Kalimat tersebut menggunakan majas...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="A"> A. Hiperbola</label>
+                <label class="option-label"><input type="radio" name="q9" value="B"> B. Personifikasi</label>
+                <label class="option-label"><input type="radio" name="q9" value="C"> C. Metafora</label>
+                <label class="option-label"><input type="radio" name="q9" value="D"> D. Asosiasi</label>
+            </div>
+            <div class="explanation" id="exp-9"><b>Pembahasan:</b> Majas personifikasi mengumpamakan benda mati (pohon nyiur) seolah-olah memiliki sifat manusia (melambai dan menyapa). (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 10 -->
+        <div class="question-card" id="qc-10">
+            <span class="badge">Amanat Cerita</span>
+            <div class="reading-box">
+                "Kelinci merasa bangga karena larinya sangat cepat. Ia mengejek Kura-kura yang berjalan lambat. Namun, karena terlalu meremehkan dan tertidur di bawah pohon, Kelinci akhirnya kalah dari Kura-kura yang pantang menyerah."
+            </div>
+            <div class="question-title">10. Pesan moral (amanat) yang terkandung dalam cerita fabel di atas adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q10" value="A"> A. Beristirahatlah saat merasa lelah</label>
+                <label class="option-label"><input type="radio" name="q10" value="B"> B. Berlari cepat bisa membuat kita mengantuk</label>
+                <label class="option-label"><input type="radio" name="q10" value="C"> C. Jangan sombong dan jangan meremehkan kemampuan orang lain</label>
+                <label class="option-label"><input type="radio" name="q10" value="D"> D. Mengalah pada teman adalah perbuatan terpuji</label>
+            </div>
+            <div class="explanation" id="exp-10"><b>Pembahasan:</b> Cerita menggambarkan dampak buruk sifat sombong Kelinci dan keunggulan ketekunan Kura-kura. Jadi amanatnya adalah jangan sombong dan meremehkan orang lain. (Jawaban: C)</div>
+        </div>
+
+        <!-- Soal 11 -->
+        <div class="question-card" id="qc-11">
+            <span class="badge">Kalimat Efektif</span>
+            <div class="question-title">11. Kalimat di bawah ini yang merupakan contoh kalimat efektif adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q11" value="A"> A. Para murid-murid sedang belajar di dalam kelas.</label>
+                <label class="option-label"><input type="radio" name="q11" value="B"> B. Murid-murid sedang belajar di dalam kelas.</label>
+                <label class="option-label"><input type="radio" name="q11" value="C"> C. Bagi para siswa-siswa wajib mengikuti upacara.</label>
+                <label class="option-label"><input type="radio" name="q11" value="D"> D. Ia masuk ke dalam ruang perpustakaan.</label>
+            </div>
+            <div class="explanation" id="exp-11"><b>Pembahasan:</b> Kalimat B efektif. Opsi A dan C pemborosan kata ("para" disandingkan dengan kata ulang "murid-murid"). Opsi D lewah ("masuk" sudah pasti "ke dalam"). (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 12 -->
+        <div class="question-card" id="qc-12">
+            <span class="badge">Teks Persuasif</span>
+            <div class="question-title">12. Ciri khas utama dari teks atau kalimat persuasif adalah berisi...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q12" value="A"> A. Pertanyaan dan perdebatan</label>
+                <label class="option-label"><input type="radio" name="q12" value="B"> B. Ajakan, bujukan, atau imbauan</label>
+                <label class="option-label"><input type="radio" name="q12" value="C"> C. Urutan langkah-langkah kerja</label>
+                <label class="option-label"><input type="radio" name="q12" value="D"> D. Cerita rekaan atau khayalan</label>
+            </div>
+            <div class="explanation" id="exp-12"><b>Pembahasan:</b> Kalimat persuasif bertujuan untuk membujuk, mengajak, atau mengimbau pembaca melakukan sesuatu (biasanya ditandai kata *ayo*, *marilah*, *sebaiknya*). (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 13 -->
+        <div class="question-card" id="qc-13">
+            <span class="badge">Makna Ungkapan</span>
+            <div class="question-title">13. Pak Budi adalah seorang pengusaha sukses yang kaya raya, namun ia tetap bersikap <i>rendah hati</i> kepada siapa saja. Arti dari ungkapan <i>rendah hati</i> adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q13" value="A"> A. Penakut</label>
+                <label class="option-label"><input type="radio" name="q13" value="B"> B. Minder/kurang percaya diri</label>
+                <label class="option-label"><input type="radio" name="q13" value="C"> C. Tidak sombong / ramah</label>
+                <label class="option-label"><input type="radio" name="q13" value="D"> D. Suka memberi hadiah</label>
+            </div>
+            <div class="explanation" id="exp-13"><b>Pembahasan:</b> Ungkapan <i>rendah hati</i> bermakna tidak sombong atau tidak angkuh. Berbeda dengan <i>rendah diri</i> yang artinya minder. (Jawaban: C)</div>
+        </div>
+
+        <!-- Soal 14 -->
+        <div class="question-card" id="qc-14">
+            <span class="badge">Surat Resmi vs Pribadi</span>
+            <div class="question-title">14. Salah satu bagian surat yang HANYA terdapat pada surat resmi dan TIDAK ada pada surat pribadi adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q14" value="A"> A. Tanggal penulisan surat</label>
+                <label class="option-label"><input type="radio" name="q14" value="B"> B. Kop / Kepala surat</label>
+                <label class="option-label"><input type="radio" name="q14" value="C"> C. Salam pembuka</label>
+                <label class="option-label"><input type="radio" name="q14" value="D"> D. Nama terang dan tanda tangan</label>
+            </div>
+            <div class="explanation" id="exp-14"><b>Pembahasan:</b> Kop surat (kepala surat) berisi nama instansi/lembaga, alamat, dan nomor kontak yang hanya terdapat pada surat dinas/resmi. (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 15 -->
+        <div class="question-card" id="qc-15">
+            <span class="badge">Ejaan & Tanda Baca</span>
+            <div class="question-title">15. Penulisan tempat dan tanggal lahir yang sesuai dengan ejaan Bahasa Indonesia yang benar (PUEBI/EYD) adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q15" value="A"> A. Surabaya, 12 November 2012</label>
+                <label class="option-label"><input type="radio" name="q15" value="B"> B. Surabaya 12 November 2012</label>
+                <label class="option-label"><input type="radio" name="q15" value="C"> C. Surabaya: 12 November 2012</label>
+                <label class="option-label"><input type="radio" name="q15" value="D"> D. Surabaya; 12-November-2012</label>
+            </div>
+            <div class="explanation" id="exp-15"><b>Pembahasan:</b> Penulisan nama tempat dan tanggal dipisahkan dengan tanda koma (,). Contoh: <i>Surabaya, 12 November 2012</i>. (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 16 -->
+        <div class="question-card" id="qc-16">
+            <span class="badge">Laporan Pengamatan</span>
+            <div class="question-title">16. Bagian awal atau pendahuluan dalam sebuah Laporan Hasil Pengamatan wajib mencantumkan...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q16" value="A"> A. Daftar harga barang yang diamati</label>
+                <label class="option-label"><input type="radio" name="q16" value="B"> B. Lokasi, waktu, dan objek pengamatan</label>
+                <label class="option-label"><input type="radio" name="q16" value="C"> C. Biodata lengkap guru pendamping</label>
+                <label class="option-label"><input type="radio" name="q16" value="D"> D. Kritik dan saran untuk pembaca</label>
+            </div>
+            <div class="explanation" id="exp-16"><b>Pembahasan:</b> Laporan pengamatan harus diawali dengan identitas pengamatan meliputi objek yang diamati, waktu pelaksanaan, dan lokasi/tempat pengamatan. (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 17 -->
+        <div class="question-card" id="qc-17">
+            <span class="badge">Kata Kunci Teks</span>
+            <div class="reading-box">
+                "Pembangkit Listrik Tenaga Surya (PLTS) merupakan pemanfaatan energi matahari untuk menghasilkan listrik. Penggunaan energi surya ini sangat ramah lingkungan karena tidak menghasilkan polusi udara maupun gas rumah kaca."
+            </div>
+            <div class="question-title">17. Kata kunci utama dari teks singkat di atas adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q17" value="A"> A. Energi surya dan ramah lingkungan</label>
+                <label class="option-label"><input type="radio" name="q17" value="B"> B. Rumah kaca dan biaya tinggi</label>
+                <label class="option-label"><input type="radio" name="q17" value="C"> C. Polusi udara dan kebersihan kota</label>
+                <label class="option-label"><input type="radio" name="q17" value="D"> D. Panas matahari dan musim kemarau</label>
+            </div>
+            <div class="explanation" id="exp-17"><b>Pembahasan:</b> Kata kunci merupakan kata penting yang mewakili gagasan utama teks. Kata kunci dominan di sini adalah <i>energi surya</i> dan sifatnya yang <i>ramah lingkungan</i>. (Jawaban: A)</div>
+        </div>
+
+        <!-- Soal 18 -->
+        <div class="question-card" id="qc-18">
+            <span class="badge">Teks Pidato</span>
+            <div class="reading-box">
+                "Hadirin yang saya hormati, marilah kita senantiasa menjaga kebersihan lingkungan sekolah agar proses belajar mengajar terasa nyaman, asri, dan sehat."
+            </div>
+            <div class="question-title">18. Kutipan kalimat di atas merupakan bagian dari... dalam teks pidato.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q18" value="A"> A. Salam pembuka</label>
+                <label class="option-label"><input type="radio" name="q18" value="B"> B. Pendahuluan pidato</label>
+                <label class="option-label"><input type="radio" name="q18" value="C"> C. Isi pidato</label>
+                <label class="option-label"><input type="radio" name="q18" value="D"> D. Penutup pidato</label>
+            </div>
+            <div class="explanation" id="exp-18"><b>Pembahasan:</b> Bagian tersebut berisi inti pesan/himbauan ajakan yang ingin disampaikan pembicara, yaitu merupakan bagian <i>isi pidato</i>. (Jawaban: C)</div>
+        </div>
+
+        <!-- Soal 19 -->
+        <div class="question-card" id="qc-19">
+            <span class="badge">Kesimpulan Teks</span>
+            <div class="reading-box">
+                "Sarapan pagi sangat penting bagi anak sekolah. Sarapan memberikan asupan energi yang dibutuhkan tubuh untuk beraktivitas. Selain itu, siswa yang sarapan cenderung memiliki konsentrasi belajar yang lebih baik di kelas."
+            </div>
+            <div class="question-title">19. Kesimpulan yang paling tepat dari paragraf tersebut adalah...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q19" value="A"> A. Siswa tidak perlu makan siang jika sudah sarapan pagi.</label>
+                <label class="option-label"><input type="radio" name="q19" value="B"> B. Sarapan pagi penting untuk menjaga energi dan meningkatkan konsentrasi belajar.</label>
+                <label class="option-label"><input type="radio" name="q19" value="C"> C. Konsentrasi belajar hanya ditentukan oleh sarapan pagi.</label>
+                <label class="option-label"><input type="radio" name="q19" value="D"> D. Sarapan pagi membuat siswa menjadi yang paling pintar di kelas.</label>
+            </div>
+            <div class="explanation" id="exp-19"><b>Pembahasan:</b> Kesimpulan harus merangkum seluruh poin penting paragraf, yaitu sarapan bermanfaat untuk energi dan konsentrasi belajar siswa. (Jawaban: B)</div>
+        </div>
+
+        <!-- Soal 20 -->
+        <div class="question-card" id="qc-20">
+            <span class="badge">Makna Istilah</span>
+            <div class="question-title">20. Istilah <i>"reboisasi"</i> dalam bidang lingkungan hidup memiliki arti...</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q20" value="A"> A. Penanaman kembali hutan yang gundul</label>
+                <label class="option-label"><input type="radio" name="q20" value="B"> B. Penebangan pohon secara liar</label>
+                <label class="option-label"><input type="radio" name="q20" value="C"> C. Pembakaran lahan pertanian</label>
+                <label class="option-label"><input type="radio" name="q20" value="D"> D. Pengolahan sampah plastik menjadi barang bekas</label>
+            </div>
+            <div class="explanation" id="exp-20"><b>Pembahasan:</b> Menurut Kamus Besar Bahasa Indonesia (KBBI), <i>reboisasi</i> adalah penanaman kembali hutan yang telah ditebang (gundul/tandus). (Jawaban: A)</div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkAnswers()">Kirim Jawaban & Lihat Skor</button>
+    </form>
+
+    <div id="result-box">
+        <h2>Hasil Latihan Anda</h2>
+        <div class="score-circle">
+            <span class="score-val" id="score-val">0</span>
+        </div>
+        <div class="feedback-text" id="feedback-text"></div>
+        <p id="details-text" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+    </div>
+</div>
+
+<script>
+    const correctAnswers = {
+        q1: 'B', q2: 'B', q3: 'A', q4: 'A', q5: 'A',
+        q6: 'C', q7: 'B', q8: 'A', q9: 'B', q10: 'C',
+        q11: 'B', q12: 'B', q13: 'C', q14: 'B', q15: 'A',
+        q16: 'B', q17: 'A', q18: 'C', q19: 'B', q20: 'A'
+    };
+
+    function checkAnswers() {
+        let correctCount = 0;
+        const totalQuestions = 20;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qKey = 'q' + i;
+            const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+            const card = document.getElementById(`qc-${i}`);
+            const exp = document.getElementById(`exp-${i}`);
+            
+            exp.style.display = 'block';
+
+            if (selected && selected.value === correctAnswers[qKey]) {
+                correctCount++;
+                card.classList.add('correct-card');
+                card.classList.remove('wrong-card');
+            } else {
+                card.classList.add('wrong-card');
+                card.classList.remove('correct-card');
+            }
+        }
+
+        const score = (correctCount / totalQuestions) * 100;
+        const resultBox = document.getElementById('result-box');
+        const scoreVal = document.getElementById('score-val');
+        const feedbackText = document.getElementById('feedback-text');
+        const detailsText = document.getElementById('details-text');
+
+        resultBox.style.display = 'block';
+        scoreVal.innerText = `${score}`;
+
+        if (score === 100) {
+            feedbackText.innerText = "🎉 Sempurna! Nilai Kamu 100!";
+            feedbackText.style.color = "var(--success)";
+            detailsText.innerText = "Kamu sudah sangat siap menghadapi ujian Bahasa Indonesia Kelas 6 SD!";
+        } else if (score >= 75) {
+            feedbackText.innerText = "👍 Hebat! Hasil yang Sangat Baik!";
+            feedbackText.style.color = "var(--primary-dark)";
+            detailsText.innerText = `Kamu berhasil menjawab ${correctCount} dari ${totalQuestions} soal dengan benar. Pelajari pembahasan soal yang masih salah ya!`;
+        } else if (score >= 50) {
+            feedbackText.innerText = "🙂 Cukup Baik! Tetap Semangat!";
+            feedbackText.style.color = "var(--accent)";
+            detailsText.innerText = `Kamu menjawab ${correctCount} dari ${totalQuestions} soal dengan benar. Yuk baca kembali materi pembahasan di atas untuk meningkatkan pemahamanmu!`;
+        } else {
+            feedbackText.innerText = "💪 Jangan Patah Semangat!";
+            feedbackText.style.color = "var(--error)";
+            detailsText.innerText = `Kamu menjawab ${correctCount} dari ${totalQuestions} soal dengan benar. Pelajari kembali penjelasan pada tiap soal di atas dan coba lagi ya!`;
+        }
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
